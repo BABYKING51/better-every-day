@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1% BETTER EVERY DAY</title>
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--tx:#1c2321;--mu:#69736f;--ac:#2f9e6e;--bd:#e2e6e3;--rd:#e5534b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121715;--card:#1b2220;--tx:#e8eeeb;--mu:#8b9893;--bd:#2a3330}}
+:root[data-theme="dark"]{--bg:#121715;--card:#1b2220;--tx:#e8eeeb;--mu:#8b9893;--bd:#2a3330}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
+.app{display:flex;min-height:100vh}nav{width:200px;background:var(--card);border-inline-end:1px solid var(--bd);padding:12px;position:sticky;top:0;height:100vh;overflow:auto}
+nav h1{font-size:15px;color:var(--ac);margin:4px 0 12px}nav button{display:block;width:100%;text-align:start;background:none;border:0;color:var(--tx);padding:9px 10px;border-radius:8px;cursor:pointer;font-size:14px}
+nav button.on{background:var(--ac);color:#fff}main{flex:1;padding:16px;min-width:0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+h2{margin:0 0 12px;font-size:20px}h3{margin:0 0 8px;font-size:15px}.mu{color:var(--mu);font-size:13px}
+input,select,button.b{font:inherit;padding:7px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+button.b{background:var(--ac);color:#fff;border:0;cursor:pointer}button.g{background:none;border:0;cursor:pointer;color:var(--mu);font-size:15px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.big{font-size:28px;font-weight:700;color:var(--ac)}.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.sc{overflow-x:auto}table{border-collapse:collapse;font-size:12px}td,th{padding:3px;text-align:center}td.n{text-align:start;white-space:nowrap;padding-inline-end:10px;font-size:13px}
+.cell{width:22px;height:22px;border-radius:5px;border:1px solid var(--bd);cursor:pointer;display:inline-block;background:var(--bg)}.cell.y{background:var(--ac);border-color:var(--ac)}.cell.x{background:var(--rd);border-color:var(--rd)}
+.cols{display:flex;align-items:flex-end;gap:3px;height:110px}.cols div{flex:1;background:var(--ac);border-radius:3px 3px 0 0;min-height:2px}
+.moods button{font-size:26px;background:none;border:2px solid transparent;border-radius:10px;cursor:pointer}.moods button.on{border-color:var(--ac)}
+.t{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}.t span.f{flex:1}.p-High{color:var(--rd)}.p-Low{color:var(--mu)}
+@media(max-width:700px){.app{flex-direction:column}nav{width:100%;height:auto;position:static;display:flex;overflow-x:auto;gap:4px}nav h1{display:none}nav button{width:auto;white-space:nowrap}}
+</style></head><body><div class="app"><nav id="nav"></nav><main id="m"></main></div>
+<script>
+var D={habits:["Wake up at 5 AM","Pray 5 Daily Prayers","Read Quran","Eat Healthy","10K Steps","Drink Water","Plank > 2 Minutes","Study > 2 Hours","Revise Topic","Screen Time < 3 Hours","Clean the Room","Prepare for Tomorrow","No Soft Drinks","Shower","No Procrastination"].map(function(n,i){return{id:"h"+i,n:n,a:0}}),log:{},tasks:[],mood:{},sleep:{},goals:[],lang:"ar",theme:"auto",goal:8,next:100};
+try{var s=localStorage.getItem("b1");if(s)D=Object.assign(D,JSON.parse(s))}catch(e){}
+function save(){try{localStorage.setItem("b1",JSON.stringify(D))}catch(e){}}
+var T={ar:{Dashboard:"الرئيسية",Habits:"العادات",Tasks:"المهام",Mood:"المزاج",Sleep:"النوم",Goals:"الأهداف",Stats:"الإحصائيات",Settings:"الإعدادات"},en:{}};
+var V="Dashboard",VIEWS=["Dashboard","Habits","Tasks","Mood","Sleep","Goals","Stats","Settings"];
+var Q=["Small steps every day.","Discipline beats motivation.","Consistency is the secret.","Become 1% better every day.","Progress, not perfection."];
+var now=new Date(),Y=now.getFullYear(),M=now.getMonth();
+function t(k){return(T[D.lang]||{})[k]||k}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function ds(y,m,d){return y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0")}
+function today(){return ds(now.getFullYear(),now.getMonth(),now.getDate())}
+function nd(y,m){return new Date(y,m+1,0).getDate()}
+function act(){return D.habits.filter(function(h){return!h.a})}
+function dayPct(k){var a=act();if(!a.length)return 0;var l=D.log[k]||{};return Math.round(a.filter(function(h){return l[h.id]===1}).length/a.length*100)}
+function monthPct(y,m){var s=0,n=0;for(var d=1;d<=nd(y,m);d++){var k=ds(y,m,d);if(D.log[k]){s+=dayPct(k);n++}}return n?Math.round(s/n):0}
+function streaks(){var best=0,cur=0,run=0,d=new Date(now.getFullYear(),now.getMonth(),now.getDate());var first=true;
+ for(var i=0;i<800;i++){var k=ds(d.getFullYear(),d.getMonth(),d.getDate());if(dayPct(k)>=50){run++;best=Math.max(best,run)}else{if(first&&i==0){}else if(first){cur=run;first=false}run=0;if(first&&i==0)first=false}d.setDate(d.getDate()-1)}
+ if(first)cur=run;return{cur:cur,best:best}}
+function nid(){return"i"+(D.next++)}
+function go(v){V=v;draw()}
+function tog(h,k){D.log[k]=D.log[k]||{};var c=D.log[k][h];D.log[k][h]=c===1?0:c===0?undefined:1;if(D.log[k][h]===undefined)delete D.log[k][h];save();draw()}
+function addH(){var i=document.getElementById("nh");if(i.value.trim()){D.habits.push({id:nid(),n:i.value.trim(),a:0});save();draw()}}
+function renH(id){var h=D.habits.find(function(x){return x.id==id});var n=prompt("",h.n);if(n){h.n=n;save();draw()}}
+function arcH(id){var h=D.habits.find(function(x){return x.id==id});h.a=h.a?0:1;save();draw()}
+function delH(id){if(confirm("OK?")){D.habits=D.habits.filter(function(x){return x.id!=id});save();draw()}}
+function mvH(i,d){var j=i+d;if(j<0||j>=D.habits.length)return;var x=D.habits[i];D.habits[i]=D.habits[j];D.habits[j]=x;save();draw()}
+function addT(){var n=document.getElementById("tn").value.trim();if(!n)return;D.tasks.push({id:nid(),n:n,p:document.getElementById("tp").value,c:document.getElementById("tc").value||"General",due:document.getElementById("td").value,st:"To Do"});save();draw()}
+function stT(id,v){D.tasks.find(function(x){return x.id==id}).st=v;save();draw()}
+function delT(id){D.tasks=D.tasks.filter(function(x){return x.id!=id});save();draw()}
+function edT(id){var x=D.tasks.find(function(y){return y.id==id});var n=prompt("",x.n);if(n){x.n=n;save();draw()}}
+function setM(v){D.mood[today()]=v;save();draw()}
+function setS(){var v=parseFloat(document.getElementById("sv").value);if(v>=0){D.sleep[today()]=v;save();draw()}}
+function addG(){var n=document.getElementById("gn").value.trim();if(n){D.goals.push({id:nid(),n:n,p:0,type:document.getElementById("gt").value});save();draw()}}
+function pgG(id,v){D.goals.find(function(x){return x.id==id}).p=Math.max(0,Math.min(100,+v));save();draw()}
+function delG(id){D.goals=D.goals.filter(function(x){return x.id!=id});save();draw()}
+function mo(d){M+=d;if(M<0){M=11;Y--}if(M>11){M=0;Y++}draw()}
+function chart(arr,max){return'<div class="cols">'+arr.map(function(v){return'<div style="height:'+Math.round(Math.min(v,max)/max*100)+'%" title="'+v+'"></div>'}).join("")+"</div>"}
+function bar(p){return'<div class="bar"><i style="width:'+p+'%"></i></div>'}
+function exp(){var a=document.createElement("a");a.href="data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(D));a.download="better-backup.json";a.click()}
+function imp(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{D=Object.assign(D,JSON.parse(r.result));save();draw()}catch(x){alert("Invalid file")}};r.readAsText(f)}
+function theme(v){D.theme=v;save();draw()}
+function lang(v){D.lang=v;save();draw()}
+function view(){var h="",k=today();
+ if(V=="Dashboard"){var st=streaks(),od=D.tasks.filter(function(x){return x.due&&x.due<k&&x.st!="Completed"&&x.st!="Cancelled"}).length,tt=D.tasks.filter(function(x){return x.st!="Completed"&&x.st!="Cancelled"});
+  h='<div class="card"><div class="big">1% BETTER EVERY DAY</div><div class="mu">'+Q[now.getDate()%Q.length]+'</div></div><div class="grid"><div class="card"><div class="mu">Today</div><div class="big">'+dayPct(k)+'%</div></div><div class="card"><div class="mu">Streak</div><div class="big">'+st.cur+'</div></div><div class="card"><div class="mu">Open tasks</div><div class="big">'+tt.length+'</div></div><div class="card"><div class="mu">Overdue</div><div class="big">'+od+'</div></div></div>';
+  h+='<div class="card"><h3>Habits</h3>'+act().map(function(x){var c=(D.log[k]||{})[x.id];return'<div class="t"><span class="cell '+(c===1?"y":c===0?"x":"")+'" onclick="tog(\''+x.id+'\',\''+k+'\')"></span><span class="f">'+esc(x.n)+"</span></div>"}).join("")+"</div>";
+  if(st.cur>=7)h+='<div class="card">🏆 '+st.cur+' days!</div>'}
+ if(V=="Habits"){var n=nd(Y,M),hd="";for(var d=1;d<=n;d++)hd+="<th>"+d+"</th>";
+  h='<div class="row"><button class="g" onclick="mo(-1)">◀</button><b>'+Y+"-"+(M+1)+'</b><button class="g" onclick="mo(1)">▶</button><span class="mu">'+monthPct(Y,M)+'%</span></div><div class="card sc"><table><tr><th></th>'+hd+"<th></th></tr>";
+  D.habits.forEach(function(x,i){h+='<tr style="opacity:'+(x.a?.4:1)+'"><td class="n">'+esc(x.n)+"</td>";for(var d=1;d<=n;d++){var kk=ds(Y,M,d),c=(D.log[kk]||{})[x.id];h+='<td><span class="cell '+(c===1?"y":c===0?"x":"")+'" onclick="tog(\''+x.id+"','"+kk+'\')"></span></td>'}
+   h+='<td class="n"><button class="g" onclick="mvH('+i+',-1)">↑</button><button class="g" onclick="mvH('+i+',1)">↓</button><button class="g" onclick="renH(\''+x.id+'\')">✎</button><button class="g" onclick="arcH(\''+x.id+'\')">⏸</button><button class="g" onclick="delH(\''+x.id+'\')">🗑</button></td></tr>'});
+  h+='<tr><td class="n">%</td>';for(var d=1;d<=n;d++)h+="<td>"+dayPct(ds(Y,M,d))+"</td>";h+='</tr></table></div><div class="row"><input id="nh" placeholder="New habit"><button class="b" onclick="addH()">+</button></div><div class="mu">Click: ✔ → ✘ → empty</div>'}
+ if(V=="Tasks"){var cats=D.tasks.map(function(x){return x.c}).filter(function(v,i,a){return a.indexOf(v)==i});
+  h='<div class="card"><div class="row"><input id="tn" placeholder="Task"><select id="tp"><option>High</option><option selected>Medium</option><option>Low</option></select><input id="tc" list="cl" placeholder="Category"><datalist id="cl">'+cats.map(function(c){return"<option>"+esc(c)+"</option>"}).join("")+'</datalist><input id="td" type="date"><button class="b" onclick="addT()">+</button></div></div>';
+  [["Today",function(x){return x.due==k}],["Upcoming",function(x){return x.due>k||!x.due}],["Overdue",function(x){return x.due&&x.due<k}]].forEach(function(g){var l=D.tasks.filter(function(x){return(x.st=="To Do"||x.st=="In Progress")&&g[1](x)});h+='<div class="card"><h3>'+g[0]+" ("+l.length+")</h3>"+l.map(row).join("")+"</div>"});
+  var c=D.tasks.filter(function(x){return x.st=="Completed"||x.st=="Cancelled"});h+='<div class="card"><h3>Completed ('+c.length+")</h3>"+c.map(row).join("")+"</div>"}
+ if(V=="Mood"){var E=["😄","🙂","😐","😴","😢"],L=["Very Happy","Happy","Neutral","Tired","Sad"];
+  h='<div class="card"><h3>'+k+'</h3><div class="moods">'+E.map(function(e,i){return'<button class="'+(D.mood[k]===i?"on":"")+'" title="'+L[i]+'" onclick="setM('+i+')">'+e+"</button>"}).join("")+"</div></div>";
+  var a=[];for(var d=1;d<=nd(now.getFullYear(),now.getMonth());d++){var m=D.mood[ds(now.getFullYear(),now.getMonth(),d)];a.push(m===undefined?0:5-m)}
+  h+='<div class="card"><h3>Month</h3>'+chart(a,5)+"</div>"}
+ if(V=="Sleep"){var a=[],s=0,c=0;for(var d=1;d<=nd(now.getFullYear(),now.getMonth());d++){var v=D.sleep[ds(now.getFullYear(),now.getMonth(),d)]||0;a.push(v);if(v){s+=v;c++}}
+  h='<div class="card"><div class="row"><input id="sv" type="number" step="0.25" placeholder="Hours" value="'+(D.sleep[k]||"")+'"><button class="b" onclick="setS()">OK</button><span class="mu">Goal: '+D.goal+'h</span></div></div><div class="card"><h3>Avg: '+(c?(s/c).toFixed(1):0)+"h</h3>"+chart(a,12)+"</div>"}
+ if(V=="Goals"){h='<div class="card"><div class="row"><input id="gn" placeholder="Goal"><select id="gt"><option>Weekly</option><option>Monthly</option><option>Yearly</option></select><button class="b" onclick="addG()">+</button></div></div>'+D.goals.map(function(g){return'<div class="card"><div class="row"><b style="flex:1">'+esc(g.n)+'</b><span class="mu">'+g.type+'</span><button class="g" onclick="delG(\''+g.id+'\')">🗑</button></div>'+bar(g.p)+'<input type="range" value="'+g.p+'" onchange="pgG(\''+g.id+"',this.value)\">"+g.p+"%</div>"}).join("")}
+ if(V=="Stats"){var r=act().map(function(x){var n=0,tot=0;for(var kk in D.log){tot++;if(D.log[kk][x.id]===1)n++}return{n:x.n,p:tot?Math.round(n/tot*100):0}}).sort(function(a,b){return b.p-a.p}),st=streaks(),dn=D.tasks.filter(function(x){return x.st=="Completed"}).length;
+  h='<div class="grid"><div class="card"><div class="mu">Month</div><div class="big">'+monthPct(Y,M)+'%</div></div><div class="card"><div class="mu">Best streak</div><div class="big">'+st.best+'</div></div><div class="card"><div class="mu">Tasks done</div><div class="big">'+dn+"/"+D.tasks.length+'</div></div></div><div class="card"><h3>Habits</h3>'+r.map(function(x){return'<div class="mu">'+esc(x.n)+" "+x.p+"%</div>"+bar(x.p)}).join("")+"</div>";
+  var a=[];for(var m=0;m<12;m++)a.push(monthPct(now.getFullYear(),m));h+='<div class="card"><h3>Months</h3>'+chart(a,100)+"</div>"}
+ if(V=="Settings"){h='<div class="card"><div class="row"><span>Language</span><select onchange="lang(this.value)"><option value="ar"'+(D.lang=="ar"?" selected":"")+'>العربية</option><option value="en"'+(D.lang=="en"?" selected":"")+'>English</option></select></div><div class="row"><span>Theme</span><select onchange="theme(this.value)"><option value="auto">Auto</option><option value="light"'+(D.theme=="light"?" selected":"")+'>Light</option><option value="dark"'+(D.theme=="dark"?" selected":"")+'>Dark</option></select></div><div class="row"><span>Sleep goal</span><input type="number" value="'+D.goal+'" onchange="D.goal=+this.value;save()"></div><div class="row"><button class="b" onclick="exp()">Export JSON</button><input type="file" accept=".json" onchange="imp(event)"></div></div>'}
+ return h}
+function row(x){return'<div class="t"><span class="f">'+esc(x.n)+' <span class="mu">'+esc(x.c)+" "+(x.due||"")+'</span></span><b class="p-'+x.p+'">'+x.p+'</b><select onchange="stT(\''+x.id+'\',this.value)">'+["To Do","In Progress","Completed","Cancelled"].map(function(s){return"<option"+(s==x.st?" selected":"")+">"+s+"</option>"}).join("")+'</select><button class="g" onclick="edT(\''+x.id+'\')">✎</button><button class="g" onclick="delT(\''+x.id+'\')">🗑</button></div>'}
+function draw(){var r=document.documentElement;r.dir=D.lang=="ar"?"rtl":"ltr";r.lang=D.lang;if(D.theme=="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",D.theme);
+ document.getElementById("nav").innerHTML="<h1>1% BETTER</h1>"+VIEWS.map(function(v){return'<button class="'+(v==V?"on":"")+'" onclick="go(\''+v+"')\">"+t(v)+"</button>"}).join("");
+ document.getElementById("m").innerHTML="<h2>"+t(V)+"</h2>"+view()}
+draw();
+</script></body></html>
